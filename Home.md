@@ -3,3 +3,4 @@ Welcome to the dials_refinement_brewster2018 wiki.  This wiki documents the comm
 * [Installation and setup](setup)
 * [Averages](Averages)
 * [Quadrant calibration](Quadrant_calibration)
+* [Initial indexing](Initial_indexing)
