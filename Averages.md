@@ -1,7 +1,7 @@
 Let $calib be the calibration folder for L785 and $scratch be a working directory.  Follow these steps to create average images:
 
 ```
-cd $calib
+cd $calib/geometry
 <verify 0-end.data contains the proper calibration information>
 ```
 Unrefined, original metrology is in file 1.  Quadrant corrected metrology is in file 2.  Final refined metrology is in file 3.  Softlink the desired metrology to 0-end.data
