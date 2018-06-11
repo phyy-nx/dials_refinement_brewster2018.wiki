@@ -37,7 +37,7 @@ Now generate the mask using the dark average from run 10 and the light standard 
 
 ```
 cxi.make_dials_mask cxi78513_avg-r0010.cbf cxi78513_stddev-r0010.cbf cxi78513_max-r0014.cbf -m 10
-cd ..; mkdir masks; cd masks
-mv ../averages/mask.pickle .
+cd ../..; mkdir masks; cd masks
+mv ../averages/ds1/mask.pickle .
 ```
 
