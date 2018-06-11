@@ -1,4 +1,4 @@
-We will use the program cxi.mpi_submit to put the indexing and integration jobs on the cluster.  In practice, we use a cctbx.xfel gui to automatically manage job submission and process.  For more information on the gui, contact the authors.  Here, we show the command line version of processing.
+We will use the program cxi.mpi_submit to put the indexing and integration jobs on the cluster.  In practice, we use a _cctbx.xfel_ gui to automatically manage job submission and process.  For more information on the gui, contact the authors.  Here, we show the command line version of processing.
 
 ```
 cd $scratch
@@ -14,7 +14,7 @@ input {
 format {
   cbf {
     detz_offset = 580.119
-    invalid_pixel_mask = "/reg/data/ana14/cxi/cxi78513/res/brewster/paper_2017/masks/mask.pickle"
+    invalid_pixel_mask = $scratch/masks/mask.pickle
   }
 }
 dispatch.integrate=False
@@ -36,3 +36,4 @@ indexing {
   refinement_protocol.d_min_start=1.7
 }
 ```
+
