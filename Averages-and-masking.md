@@ -17,9 +17,9 @@ Now do the averaging on the cluster.  Here, LCLS's LSF cluster is used.  Adapt t
 cd $scratch
 mkdir averages; cd averages
 mkdir ds1; cd ds1; mkdir avg_logs
-for i in `seq 11 22` `seq 26 31`; do bsub -n 12 -q psanaq -o avg_logs/r_00$i.out mpirun -n 12 cxi.mpi_average -x cxi78513 -r $i -a CxiDs1.0:Cspad.0 -d 580; done
+for i in `seq 11 22` `seq 26 29`; do bsub -n 12 -q psanaq -o avg_logs/r_00$i.out mpirun -n 12 cxi.mpi_average -x cxi78513 -r $i -a CxiDs1.0:Cspad.0 -d 580; done
 cd ..; mkdir dsd; cd dsd; mkdir avg_logs
-for i in `seq 11 22` `seq 26 31`; do bsub -n 12 -q psanaq -o avg_logs/r_00$i.out mpirun -n 12 cxi.mpi_average -x cxi78513 -r $i -a CxiDsd.0:Cspad.0 -d 2550; done
+for i in `seq 11 22` `seq 26 29`; do bsub -n 12 -q psanaq -o avg_logs/r_00$i.out mpirun -n 12 cxi.mpi_average -x cxi78513 -r $i -a CxiDsd.0:Cspad.0 -d 2550; done
 ```
 
 These commands use cxi.mpi_average to average the front and back detectors for all the runs.  Documentation for cxi.mpi_average is available using the -h parameter.  For more, see [Brewster 2016](http://cci.lbl.gov/publications/download/CCN_2016_p32.pdf).
