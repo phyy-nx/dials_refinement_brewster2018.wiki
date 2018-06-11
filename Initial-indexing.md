@@ -25,8 +25,8 @@ border_mask {
 }
 spotfinder {
   filter.min_spot_size=2
-  threshold.xds.gain=25
-  threshold.xds.global_threshold=100
+  threshold.dispersion.gain=25
+  threshold.dispersion.global_threshold=100
 }
 indexing {
   known_symmetry {
@@ -35,5 +35,10 @@ indexing {
   }
   refinement_protocol.d_min_start=1.7
 }
+```
+Then put all of the indexing and integration jobs on the cluster
+
+```
+for i in `seq 11 22` `seq 26 29`; do cxi.mpi_submit input.experiment=cxi78513 input.run_num=$i mp.nproc=48 mp.queue=psanaq output.output_dir=results input.target=phils/thermolysin_t000.phil; done
 ```
 
