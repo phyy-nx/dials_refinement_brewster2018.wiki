@@ -20,9 +20,6 @@ format {
 dispatch.integrate=False
 dispatch.dump_indexed=True
 output.composite_output = False
-border_mask {
-  border=1
-}
 spotfinder {
   filter.min_spot_size=2
   threshold.dispersion.gain=25
