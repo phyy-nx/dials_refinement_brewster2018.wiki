@@ -33,10 +33,10 @@ cd $scratch/averages/ds1
 bsub -n 12 -q psanaq -o avg_logs/r_0010.out mpirun -n 12 cxi.mpi_average -x cxi78513 -r 10 -a CxiDs1.0:Cspad.0 -d 580 -R
 ```
 
-Now generate the mask using the dark average from run 10 and the light standard deviations and maximums from run 14.  Again see [Brewster 2016](http://cci.lbl.gov/publications/download/CCN_2016_p32.pdf) for details.
+Now generate the mask, including masking one pixel around the border of each tile, using the dark average from run 10 and the light standard deviations and maximums from run 14.  Again see [Brewster 2016](http://cci.lbl.gov/publications/download/CCN_2016_p32.pdf) for details.
 
 ```
-cxi.make_dials_mask cxi78513_avg-r0010.cbf cxi78513_stddev-r0010.cbf cxi78513_max-r0014.cbf -m 10
+cxi.make_dials_mask cxi78513_avg-r0010.cbf cxi78513_stddev-r0010.cbf cxi78513_max-r0014.cbf -m 10 -b 1
 cd ../..; mkdir masks; cd masks
 mv ../averages/ds1/mask.pickle .
 ```
