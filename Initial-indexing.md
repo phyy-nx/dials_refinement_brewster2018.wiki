@@ -5,7 +5,7 @@ cd $scratch
 mkdir phils; cd phils
 ```
 
-Create thermo_t000.phil, consisting of these lines:
+Create thermolysin_t000.phil, consisting of these lines:
 
 ```
 input {
