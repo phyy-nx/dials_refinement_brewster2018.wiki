@@ -1,3 +1,5 @@
+# Averaging
+
 Let $calib be the calibration folder for L785 and $scratch be a working directory.  Follow these steps to create average images:
 
 ```
@@ -21,4 +23,21 @@ for i in `seq 11 22` `seq 26 31`; do bsub -n 12 -q psanaq -o avg_logs/r_00$i.out
 ```
 
 These commands use cxi.mpi_average to average the front and back detectors for all the runs.  Documentation for cxi.mpi_average is available using the -h parameter.  For more, see [Brewster 2016](http://cci.lbl.gov/publications/download/CCN_2016_p32.pdf).
+
+# Untrusted pixel mask
+
+Generate a raw image (I.E. without pedestal correction) by using cxi.mpi_average with the -R option.
+
+```
+cd $scratch/averages/ds1
+bsub -n 12 -q psanaq -o avg_logs/r_0010.out mpirun -n 12 cxi.mpi_average -x cxi78513 -r 10 -a CxiDs1.0:Cspad.0 -d 580 -R
+```
+
+Now generate the mask using the dark average from run 10 and the light standard deviations and maximums from run 14.  Again see [Brewster 2016](http://cci.lbl.gov/publications/download/CCN_2016_p32.pdf) for details.
+
+```
+cxi.make_dials_mask cxi78513_avg-r0010.cbf cxi78513_stddev-r0010.cbf cxi78513_max-r0014.cbf -m 10
+cd ..; mkdir masks; cd masks
+mv ../averages/mask.pickle .
+```
 
