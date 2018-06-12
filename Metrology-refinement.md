@@ -37,7 +37,7 @@ spotfinder {
     min_spot_size = 2
   }
   threshold {
-    xds {
+    dispersion {
       gain = 25
       global_threshold = 100
     }
