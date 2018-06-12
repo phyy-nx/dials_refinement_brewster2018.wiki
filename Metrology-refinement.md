@@ -3,7 +3,7 @@ After initial indexing we can refine the detector metrology.
 ```
 cd $scratch
 mkdir metrology; cd metrology; mkdir t000_refine; cd t000_refine
-cspad.cbf_metrology $scratch/results/r001*/000/out $scratch/results/r002[0-2]/000/out flat_refinement=True method=expanding n_subset=3000 n_subset_method=n_refl n_refl_panel_list=10,26,42,58 | tee out.log
+cspad.cbf_metrology $scratch/results/r001*/000/out $scratch/results/r002[0-2]/000/out flat_refinement=True flat_refinement_with_distance=True method=expanding n_subset=3000 n_subset_method=n_refl n_refl_panel_list=10,26,42,58 | tee out.log
 ```
 This will take quite some time.  It reads all of the indexed data and finds the images with the most reflections on the corners so the best metrology can be found.  Alternatively, the user can use a single run, or pick random images by leaving out n_subset_method and n_refl_panel_list.
 
