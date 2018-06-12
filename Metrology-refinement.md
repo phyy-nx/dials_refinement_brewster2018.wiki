@@ -13,7 +13,7 @@ Cycles of re-indexing and metrology refinement can be done in two ways.  A) Re-i
 
 After the first round of metrology refinement, a 0-end.data.cspad is produced.  Deploy this file to $calib/geometry as before (using a soft link), then re-index the data as done in [initial indexing](Initial-indexing).  Then, re-refine the metrology using the above command.  Repeat deploying the new metrology, re-indexing, and re-refinement until [convergence](Metrology-evaluation).
 
-### Option B: re-index small sub-set
+### Option B: re-index small subset
 
 During metrology refinement, the file cspad_combined_experiments.json is produced, which includes links to every cbf file used.  To re-index only those 3000 cbfs, first create a directory with soft links to those cbfs:
 
