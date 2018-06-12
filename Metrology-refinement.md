@@ -11,5 +11,54 @@ Cycles of re-indexing and metrology refinement can be done in two ways.  A) Re-i
 
 ### Option A: re-index from scratch
 
-After the first round of metrology refinement, a 0-end.data.cspad is produced.  Deploy this file to $calib/geometry as before (using a soft link), then re-index the data as done in [initial indexing](Initial-indexing).  Then, re-refine the metrology using the above command.  Repeat re-indexing and re-refinement until [convergence](Metrology-evaluation).
+After the first round of metrology refinement, a 0-end.data.cspad is produced.  Deploy this file to $calib/geometry as before (using a soft link), then re-index the data as done in [initial indexing](Initial-indexing).  Then, re-refine the metrology using the above command.  Repeat deploying the new metrology, re-indexing, and re-refinement until [convergence](Metrology-evaluation).
+
+### Option B: re-index small sub-set
+
+During metrology refinement, the file cspad_combined_experiments.json is produced, which includes links to every cbf file used.  To re-index only those 3000 cbfs, first create a directory with soft links to those cbfs:
+
+```
+cd $scratch/metrology/t000_refine
+mkdir data; cd data
+for i in `grep cbf ../cspad_combined_experiments.json | sed 's/\"//g'`; do ln -fns $i .; done
+```
+
+Next, set up the re-indexing folder and phil
+
+```
+cd ..; mkdir v2_reindex; cd v2_reindex
+```
+with the phil file comprising these lines:
+```
+input.reference_geometry=$scratch/metrology/t000_refine/cspad_refined_experiments_step7_level2.json
+spotfinder.lookup.mask = $scratch/masks/mask.pickle
+spotfinder {
+  filter {
+    min_spot_size = 2
+  }
+  threshold {
+    xds {
+      gain = 25
+      global_threshold = 100
+    }
+  }
+}
+indexing {
+  known_symmetry {
+    space_group = "P 61 2 2"
+    unit_cell = 92.9 92.9 130.4 90 90 120
+  }
+  refinement_protocol {
+    d_min_start = 1.7
+  }
+}
+```
+Use dials.stills_process to re-index the data:
+
+```
+bsub -n 36 -q psanaq -o log.out mpirun dials.stills_process ../data process.phil mp.method=mpi mp.nproc=36
+```
+
+
+
 
