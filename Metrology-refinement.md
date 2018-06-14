@@ -58,6 +58,13 @@ Use dials.stills_process to re-index the data:
 ```
 bsub -n 36 -q psanaq -o log.out mpirun dials.stills_process ../data process.phil mp.method=mpi mp.nproc=36
 ```
+Then re-refine the metrology:
+```
+cd ../; mkdir v3_refine; cd v3_refine
+cspad.cbf_metrology ../v2_reindex flat_refinement=True flat_refinement_with_distance=True method=expanding
+```
+Repeat until [convergence](Metrology-evaluation)
+
 
 
 
