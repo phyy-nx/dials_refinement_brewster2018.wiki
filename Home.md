@@ -6,3 +6,4 @@ Welcome to the dials_refinement_brewster2018 wiki.  This wiki documents the comm
 * [Initial indexing](Initial-indexing)
 * [Metrology refinement](Metrology-refinement)
 * [Metrology evaluation](Metrology-evaluation)
+* [Integration in batch](Integration-in-batch)
