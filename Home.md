@@ -5,3 +5,4 @@ Welcome to the dials_refinement_brewster2018 wiki.  This wiki documents the comm
 * [Quadrant calibration](Quadrant-calibration)
 * [Initial indexing](Initial-indexing)
 * [Metrology refinement](Metrology-refinement)
+* [Metrology evaluation](Metrology-evaluation)
