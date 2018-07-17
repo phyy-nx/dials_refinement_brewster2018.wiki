@@ -2,8 +2,8 @@ In the paper, Figure 7 shows the results of using time-dependent ensemble refine
 
 ```
 cd $scratch; mkdir batched; cd batched
-for i in `seq 11 22`; do mkdir r00${i}; cd r00${i}; cctbx.xfel.stripe_experiment mp.queue=psanaq mp.nproc=12 striping.results_dir=${scratch}/results striping.trial=${trial} striping.run=$i ../stripe.phil striping.chunk_size=3000; cd ..; done
-for i in `seq 26 29`; do mkdir r00${i}; cd r00${i}; cctbx.xfel.stripe_experiment mp.queue=psanaq mp.nproc=12 striping.results_dir=${scratch}/results striping.trial=${trial} striping.run=$i ../stripe.phil striping.chunk_size=3000; cd ..; done
+for i in `seq 11 22`; do mkdir r00${i}; cd r00${i}; cctbx.xfel.stripe_experiment mp.queue=psanaq mp.nproc=12 striping.results_dir=${scratch}/results striping.trial=${trial} striping.run=$i ../stripe.phil striping.chunk_size=3000 striping.stripe=False; cd ..; done
+for i in `seq 26 29`; do mkdir r00${i}; cd r00${i}; cctbx.xfel.stripe_experiment mp.queue=psanaq mp.nproc=12 striping.results_dir=${scratch}/results striping.trial=${trial} striping.run=$i ../stripe.phil striping.chunk_size=3000 striping.stripe=False; cd ..; done
 ```
 Where ${trial} is the [batch integration](Integration-in-batch) trial and stripe.phil contains these parameters:
 
