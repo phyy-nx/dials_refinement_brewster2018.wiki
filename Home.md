@@ -1,4 +1,4 @@
-Welcome to the dials_refinement_brewster2018 wiki.  This wiki documents the commands necessary to reproduce the results of the X paper (reference forthcoming).
+Welcome to the dials_refinement_brewster2018 wiki.  This wiki documents the commands necessary to reproduce the results of [Brewster 2018](https://doi.org/10.1107/S2059798318009191).
 
 * [Installation and setup](Setup)
 * [Averages and masking](Averages-and-masking)
