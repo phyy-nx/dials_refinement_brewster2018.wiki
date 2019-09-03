@@ -26,7 +26,7 @@ These commands use cxi.mpi_average to average the front and back detectors for a
 
 # Untrusted pixel mask
 
-Generate a raw image (I.E. without pedestal correction) by using cxi.mpi_average with the -R option.
+Generate a raw image (I.E. without pedestal correction) of run 10, which is a dark run (a.k.a. a run with no photons) by using cxi.mpi_average with the -R option.
 
 ```
 cd $scratch/averages/ds1
