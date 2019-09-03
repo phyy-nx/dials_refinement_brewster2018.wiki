@@ -11,4 +11,4 @@ source /reg/g/cctbx/conda_build/build/setpaths.sh
 Otherwise, you will need to follow the [conda setup instructions](https://exafel.github.io/docs/psana-cctbx-install).
 
 # Raw data files
-XTC files are hosted at cxidb, [deposition 81](http://www.cxidb.org/id-81.html).
+XTC files are hosted at cxidb, [deposition 81](http://www.cxidb.org/id-81.html).  The deposition includes the XTC files and the calibration directory needed to analyze the data.
